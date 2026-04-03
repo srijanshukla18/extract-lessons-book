@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "extract-lessons-book"
+version = "0.1.0"
+description = "Extract practical advice from nonfiction books across common ebook formats."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Codex" }
+]
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "ebooklib>=0.18",
+  "pypdf>=5.3.1",
+  "python-docx>=1.1.2",
+  "striprtf>=0.0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.5",
+]
+
+[project.scripts]
+extract-lessons-book = "extract_lessons_book.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/extract_lessons_book"]
